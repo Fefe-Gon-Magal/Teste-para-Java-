@@ -5,6 +5,7 @@ import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 
+import com.example.meu_primeiro_springboot.excepions.RecursoNaoEncontradoException;
 import com.example.meu_primeiro_springboot.model.Produto;
 import com.example.meu_primeiro_springboot.repository.ProdutoRepository;
 
@@ -24,11 +25,13 @@ public ProdutoService (ProdutoRepository produtoRepository)
     return produtoRepository.findAll();
   }
 
-    public Optional<Produto> buscaPorId(Long id)
+    public Produto buscaPorId(Long id)
     {
 
-      return produtoRepository.findById(id);
-
+      return produtoRepository.findById(id)
+            .orElseThrow(() -> new RecursoNaoEncontradoException("Produto com ID" +id+ "não encontrado"));
+            
+            
     }
 
     public Produto salvarProduto (Produto produto)
@@ -38,6 +41,13 @@ public ProdutoService (ProdutoRepository produtoRepository)
 
     public void deletarProduto(Long id)
     {
+       
+      if (!produtoRepository.existsById(id))
+       {
+
+         throw new RecursoNaoEncontradoException("Produto com ID" +id+ "não encontrado.");
+
+       }
       produtoRepository.deleteById(id);
     }
 
