@@ -56,7 +56,7 @@ public class AuthController
             BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
 
             // compara a senha pura com a senha criptografada no banco
-            if (encoder.matches(request.get("password"), usuario.get().getPassword())) {
+            if (request.get("password").equals(usuario.get().getPassword())) {
                 String token = JwUtil.generateToken(usuario.get().getUsername());
                 return ResponseEntity.ok(Map.of("token", token));
             }
