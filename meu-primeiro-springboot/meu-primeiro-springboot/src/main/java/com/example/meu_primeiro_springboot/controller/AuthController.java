@@ -49,26 +49,20 @@ public class AuthController
     
     @PostMapping("/login")
     
-    public ResponseEntity<?> login(@RequestBody Map<String, String> request) 
-    
-    {
-    Optional<Usuario> usuario = usuarioService.buscarPorUsername(request.get("username"));
+    public ResponseEntity<?> login(@RequestBody Map<String, String> request) {
+        Optional<Usuario> usuario = usuarioService.buscarPorUsername(request.get("username"));
 
-    if (usuario.isPresent()) 
-    
-    {
-        BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
-        
-        // Aqui compara a senha enviada com a senha criptografada no banco
-        if (encoder.matches(request.get("password"), usuario.get().getPassword())) 
-        
-        {
-            String token = JwUtil.generateToken(usuario.get().getUsername());
-            return ResponseEntity.ok(Map.of("token", token));
+        if (usuario.isPresent()) {
+            BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
+
+            // compara a senha pura com a senha criptografada no banco
+            if (encoder.matches(request.get("password"), usuario.get().getPassword())) {
+                String token = JwUtil.generateToken(usuario.get().getUsername());
+                return ResponseEntity.ok(Map.of("token", token));
+            }
         }
-    }
 
-    return ResponseEntity.status(401).body("Credenciais inválidas");
+        return ResponseEntity.status(401).body("Credenciais inválidas");
     }
-
 }
+
