@@ -10,14 +10,14 @@ import com.example.meu_primeiro_springboot.model.Usuario;
 import com.example.meu_primeiro_springboot.repository.UsuarioRepository;
 
 @Service
-public class UsuarioSevice 
+public class UsuarioService 
 
 {
     
 private final UsuarioRepository usuarioRepository;
 private final PasswordEncoder passwordEncoder;
 
-        public UsuarioSevice(UsuarioRepository usuarioRepository)
+        public UsuarioService(UsuarioRepository usuarioRepository)
         {
         this.usuarioRepository = usuarioRepository;
         this.passwordEncoder = new BCryptPasswordEncoder();

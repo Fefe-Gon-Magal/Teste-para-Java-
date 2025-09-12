@@ -17,7 +17,7 @@ public class JwUtil
     private static final Key key = Keys.secretKeyFor(SignatureAlgorithm.HS256);
     private static final long EXPIRATION_TIME = 86400000;
 
-    private static String generateToken(String username)
+    public static String generateToken(String username)
     {
         return Jwts.builder()
                .setSubject(username)
